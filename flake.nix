@@ -1,5 +1,5 @@
 {
-  description = "Amharic Fidel handwriting OCR — practice app + training pipeline";
+  description = "amharic-canvas — Amharic Fidel handwriting practice app + training pipeline";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -51,7 +51,7 @@
           default = pkgs.mkShell {
             packages = [ py pkgs.gnumake ];
             shellHook = ''
-              echo "amharic-ocr dev shell (CPU)"
+              echo "amharic-canvas dev shell (CPU)"
               echo "  nix run .#assets .#data .#train .#eval .#export  — or —  make assets data train eval export"
             '';
           };

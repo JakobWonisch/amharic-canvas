@@ -1,4 +1,4 @@
-# amharic-ocr
+# amharic-canvas
 
 Practice app for handwritten Amharic (Fidel / Ethiopic) characters with
 in-browser recognition, plus a turnkey pipeline to train the model yourself.
