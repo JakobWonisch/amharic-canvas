@@ -2,6 +2,7 @@ services:
   web:
     build: .
     image: amharic-canvas:latest
+    container_name: amharic-canvas
     restart: unless-stopped
     ports:
       - "${PORT:-8080}:80"
@@ -11,3 +12,9 @@ services:
       timeout: 3s
       retries: 3
       start_period: 5s
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true
