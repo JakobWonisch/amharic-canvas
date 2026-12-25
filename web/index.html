@@ -1,15 +1,19 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
   <title>Fidel Practice — Amharic Handwriting</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;700&family=Abyssinica+SIL&display=swap">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;700&family=Abyssinica+SIL&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <script defer src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort.min.js"></script>
   <script defer src="js/fidel.js"></script>
-  <script defer src="js/app.js"></script>
+  <script defer src="js/common.js"></script>
+  <script defer src="js/practice.js"></script>
 </head>
+
 <body>
   <header>
     <h1>ፊደል <span>Practice</span></h1>
@@ -19,18 +23,16 @@
   <main>
     <section class="practice">
       <div class="card prompt-card">
-        <div id="target-glyph" class="eth">?</div>
-        <div id="target-name"></div>
+        <div id="target-phon">?</div>
+        <div id="target-form"></div>
+        <div id="target-glyph" class="eth peek concealed">?</div>
+        <button id="peek-btn">Peek</button>
         <div class="score">
           score <b id="score">0</b>/<span id="total">0</span>
           · streak <b id="streak">0</b>
         </div>
-        <label class="set">
-          Set
-          <select id="set-select"></select>
-        </label>
         <div class="row">
-          <button id="new-btn">New</button>
+          <button id="settings-btn">Settings</button>
           <button id="skip-btn">Skip</button>
         </div>
       </div>
@@ -40,32 +42,40 @@
         <div class="row">
           <button id="clear-btn">Clear</button>
           <button id="check-btn" disabled>Check</button>
+          <button id="next-btn" disabled>Next</button>
         </div>
       </div>
 
       <div class="card result-card">
         <h3>Prediction</h3>
         <div id="preds"></div>
-        <h3>Model sees</h3>
-        <canvas id="input-preview" width="128" height="128"></canvas>
+        <div id="model-sees" hidden>
+          <h3>Model sees</h3>
+          <canvas id="input-preview" width="128" height="128"></canvas>
+        </div>
       </div>
-    </section>
-
-    <section>
-      <h2>Fidel chart</h2>
-      <p class="hint">Click a character to practice it.</p>
-      <div id="chart"></div>
-    </section>
-
-    <section>
-      <h2>Example words</h2>
-      <div id="words"></div>
     </section>
   </main>
 
+  <div id="settings-overlay" hidden>
+    <div class="card settings-card">
+      <h3>Letters you know</h3>
+      <p class="hint">Only switched-on letters show up in practice.</p>
+      <label class="fam-row fam-all">
+        <span class="fam-char eth">ሁሉ</span>
+        <span class="fam-name">all</span>
+        <span class="fam-phon"></span>
+        <span class="switch"><input id="family-all" type="checkbox"><span class="slider"></span></span>
+      </label>
+      <div id="family-list"></div>
+      <button id="settings-close">Done</button>
+    </div>
+  </div>
+
   <footer>
     <p>In-browser handwriting recognition · model: <code>web/model/amharic.onnx</code>
-       (train with <code>training/</code> pipeline)</p>
+      (train with <code>training/</code> pipeline)</p>
   </footer>
 </body>
+
 </html>

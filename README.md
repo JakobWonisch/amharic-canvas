@@ -3,8 +3,10 @@
 Practice app for handwritten Amharic (Fidel / Ethiopic) characters with
 in-browser recognition, plus a turnkey pipeline to train the model yourself.
 
-- **web/** — static site: drawing canvas (touch + mouse), practice sets,
-  Fidel chart, example words, top-5 predictions, live view of the model input.
+- **web/** — static site: practice app at `/` (phonetic prompt + form number,
+  draw from memory, Peek reveals the fidel), model-eval variant at `/eval`
+  (drawing canvas with live predictions, Fidel chart, example words, top-5
+  predictions, live view of the model input).
   Inference runs client-side via ONNX Runtime Web — no backend.
 - **training/** — Python pipeline: download fonts + handwriting data, generate
   an augmented dataset, train a small CNN, benchmark on held-out fonts, export
