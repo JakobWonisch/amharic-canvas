@@ -70,7 +70,8 @@ when needed (driver CUDA 12.8/12.9 → `torch==2.11.0+cu128`). If
 uv pip install --python .venv/bin/python \
   "torch==2.11.0+cu128" "torchvision==0.26.0+cu128" \
   -r training/requirements.txt \
-  --extra-index-url https://download.pytorch.org/whl/cu128
+  --extra-index-url https://download.pytorch.org/whl/cu128 \
+  --index-strategy unsafe-best-match
 ```
 
 

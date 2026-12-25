@@ -96,9 +96,11 @@
                 runScript = pkgs.writeShellScript "fidel-cuda" ''
                   root="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
                   cd "$root"
-                  if [ ! -x .venv/bin/python ]; then
+                  ready=0
+                  [ -x .venv/bin/python ] && .venv/bin/python -c "import torch" 2>/dev/null && ready=1
+                  if [ "$ready" = 0 ]; then
                     echo "bootstrapping .venv via uv (first run only)…"
-                    uv venv --python 3.13 .venv
+                    [ -x .venv/bin/python ] || uv venv --python 3.13 .venv
 
                     # Match wheels to the installed driver's CUDA level:
                     # nvidia-smi reports the highest CUDA the driver supports.
@@ -108,10 +110,14 @@
                       "" | 13.* | 14.*)
                         pip_extra=() ;;  # default PyPI wheels (newest CUDA)
                       12.8* | 12.9*)
-                        # cu128 maxes out at torch 2.11 / torchvision 0.26
+                        # cu128 maxes out at torch 2.11 / torchvision 0.26.
+                        # best-match strategy: the pytorch index mirrors
+                        # some deps at stale versions — with the explicit
+                        # torch pins only +cu128 wheels win for those.
                         pip_extra=(
                           "torch==2.11.0+cu128" "torchvision==0.26.0+cu128"
                           --extra-index-url https://download.pytorch.org/whl/cu128
+                          --index-strategy unsafe-best-match
                         ) ;;
                       *)
                         echo "warning: driver CUDA '$cap' — installing default wheels;"
