@@ -70,7 +70,9 @@ def image_folder(root: Path, train: bool, size: int) -> datasets.ImageFolder:
     Lexicographic dir order equals label-index order, so ImageFolder's
     class_to_idx lines up with fidel.LABELS.
     """
-    ds = datasets.ImageFolder(str(root), transform=build_transforms(size, train))
+    ds = datasets.ImageFolder(
+        str(root), transform=build_transforms(size, train), allow_empty=True
+    )
     if len(ds.classes) == 0:
         raise SystemExit(f"no class folders under {root} — run generate_dataset.py first")
     return ds
