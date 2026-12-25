@@ -1,0 +1,61 @@
+# amharic-ocr
+
+Practice app for handwritten Amharic (Fidel / Ethiopic) characters with
+in-browser recognition, plus a turnkey pipeline to train the model yourself.
+
+- **web/** — static site: drawing canvas (touch + mouse), practice sets,
+  Fidel chart, example words, top-5 predictions, live view of the model input.
+  Inference runs client-side via ONNX Runtime Web — no backend.
+- **training/** — Python pipeline: download fonts + handwriting data, generate
+  an augmented dataset, train a small CNN, benchmark on held-out fonts, export
+  ONNX into `web/model/`.
+
+## Run the app
+
+```sh
+docker compose up --build          # http://localhost:8080
+# or without docker:
+cd web && python3 -m http.server 8080
+```
+
+Without `web/model/amharic.onnx` the app runs in free-drawing mode (no
+predictions). Train and export a model to enable recognition — see below.
+
+## Train a model
+
+```sh
+make deps      # python venv + requirements
+make assets    # download Ethiopic fonts (+ handwriting dataset)
+make data      # render augmented 64x64 dataset -> training/data/generated
+make train     # train CNN -> training/checkpoints/best.pt
+make eval      # accuracy + confusions on held-out fonts
+make export    # -> web/model/amharic.onnx + labels.json
+```
+
+Fonts whose filename matches `--val-fonts` (default `NotoSerifEthiopic`) are
+held out for validation. Drop extra `.ttf`/`.otf` files into
+`training/assets/fonts/` for more variety.
+
+### Real handwriting data
+
+`make assets` also downloads the
+[Yaredoffice/geez-characters](https://huggingface.co/datasets/Yaredoffice/geez-characters)
+dataset (Apache-2.0, 13k 32×32 samples, 287 classes) into
+`training/assets/handwriting/`. Its class folders are numbered `0..286` and the
+publisher does not document the id→character mapping, so it is merged only if
+you supply a CSV (`folder_id,char`) via
+`generate_dataset.py --handwriting-dir assets/handwriting --class-map map.csv`.
+
+### How it fits together
+
+`training/fidel.py` defines the label set (263 classes: 34 consonant families
+× 7 vowel orders + 25 labiovelars). The same table is mirrored in
+`web/js/fidel.js` — keep them in sync if you change the character set.
+Both the renderer and the app normalize to black-ink-on-white, crop to the
+ink bounding box, pad to square, and resize to 64×64; tensors are inverted so
+ink ≈ 1.0.
+
+## Credits
+
+- Fonts: Abyssinica SIL (SIL, OFL), Noto Sans/Serif Ethiopic (Google, OFL).
+- Dataset: Yaredoffice/geez-characters (Apache-2.0).

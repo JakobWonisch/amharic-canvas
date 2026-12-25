@@ -1,0 +1,15 @@
+# python
+__pycache__/
+*.pyc
+.venv/
+
+# training artifacts
+training/assets/
+training/data/
+training/checkpoints/
+
+# exported model (produced by training/export_onnx.py)
+web/model/amharic.onnx
+web/model/labels.json
+
+.DS_Store
