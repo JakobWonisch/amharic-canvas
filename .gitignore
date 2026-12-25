@@ -8,9 +8,7 @@ training/assets/
 training/data/
 training/checkpoints/
 
-# exported model (produced by training/export_onnx.py)
-web/model/amharic.onnx
+# alternate external-data export format
 web/model/amharic.onnx.data
-web/model/labels.json
 
 .DS_Store
