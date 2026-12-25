@@ -6,4 +6,5 @@ fonttools>=4.45
 requests>=2.31
 huggingface_hub>=0.23
 onnx>=1.16
+onnxscript>=0.2
 onnxruntime>=1.18

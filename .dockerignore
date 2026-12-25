@@ -1,8 +1,10 @@
 .git
-training/assets
-training/data
-training/checkpoints
-**/__pycache__
+.venv
+training
+flake.nix
+flake.lock
+docker-compose.yml
+Dockerfile
+.dockerignore
 *.md
 Makefile
-docker-compose.yml

@@ -6,9 +6,8 @@ TRAIN := training
 app:            ## serve web/ locally (no docker)
 	cd web && $(PY) -m http.server 8080
 
-docker:         ## build + run the app container on :8080
-	docker build -t amharic-canvas .
-	docker run --rm -p 8080:80 amharic-canvas
+docker:         ## build + run the app via docker compose on :8080
+	docker compose up --build
 
 deps:           ## install training dependencies
 	$(PY) -m venv .venv

@@ -36,15 +36,16 @@ def main() -> None:
 
     onnx_path = out / "amharic.onnx"
     dummy = torch.zeros(1, 1, size, size)
-    torch.onnx.export(
-        model,
-        dummy,
-        onnx_path,
+    export_kwargs = dict(
         opset_version=args.opset,
         input_names=["input"],
         output_names=["logits"],
         dynamic_axes={"input": {0: "batch"}, "logits": {0: "batch"}},
     )
+    try:
+        torch.onnx.export(model, dummy, onnx_path, external_data=False, **export_kwargs)
+    except TypeError:  # torch<2.9 has no external_data kwarg
+        torch.onnx.export(model, dummy, onnx_path, **export_kwargs)
     meta = json.loads(labels_json())
     meta["image_size"] = size
     (out / "labels.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")

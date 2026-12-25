@@ -13,11 +13,14 @@ in-browser recognition, plus a turnkey pipeline to train the model yourself.
 ## Run the app
 
 ```sh
-docker compose up --build          # http://localhost:8080
+docker compose up -d --build       # http://localhost:8080 (PORT=xxxx to remap)
+docker compose logs -f             # follow logs; `docker compose down` to stop
 # or without docker:
 cd web && python3 -m http.server 8080
 ```
 
+The image serves `web/` via nginx, so whatever is in `web/model/` at build
+time is baked in — run `make export` before building to ship recognition.
 Without `web/model/amharic.onnx` the app runs in free-drawing mode (no
 predictions). Train and export a model to enable recognition — see below.
 

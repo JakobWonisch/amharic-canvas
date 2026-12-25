@@ -10,6 +10,7 @@ training/checkpoints/
 
 # exported model (produced by training/export_onnx.py)
 web/model/amharic.onnx
+web/model/amharic.onnx.data
 web/model/labels.json
 
 .DS_Store
