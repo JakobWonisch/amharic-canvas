@@ -32,6 +32,23 @@ make eval      # accuracy + confusions on held-out fonts
 make export    # -> web/model/amharic.onnx + labels.json
 ```
 
+### Nix / NixOS
+
+The repo has a `flake.nix` — no local Python install needed:
+
+```sh
+nix develop            # CPU dev shell (torch, pillow, onnx, ...)
+nix develop .#cuda     # GPU shell via torch-bin wheels (x86_64, unfree)
+nix run .#web          # serve the app on :8080 (no docker)
+
+# or run pipeline steps directly from the repo root:
+nix run .#assets
+nix run .#data -- --variants 24
+nix run .#train -- --epochs 30
+nix run .#eval
+nix run .#export
+```
+
 Fonts whose filename matches `--val-fonts` (default `NotoSerifEthiopic`) are
 held out for validation. Drop extra `.ttf`/`.otf` files into
 `training/assets/fonts/` for more variety.
