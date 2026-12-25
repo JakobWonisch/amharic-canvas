@@ -56,20 +56,6 @@
             '';
           };
         }
-        // nixpkgs.lib.optionalAttrs (system == "x86_64-linux") {
-          # GPU shell: official CUDA wheels via torch-bin (unfree license).
-          cuda =
-            let
-              pkgsU = import nixpkgs {
-                inherit system;
-                config.allowUnfree = true;
-              };
-              pyCuda = pyFor pkgsU (ps: with ps; [ torch-bin torchvision-bin ]);
-            in
-            pkgsU.mkShell {
-              packages = [ pyCuda pkgsU.gnumake ];
-            };
-        }
       );
 
       apps = forAll (
@@ -85,6 +71,48 @@
           train = step "train" "train.py";
           eval = step "eval" "evaluate.py";
           export = step "export" "export_onnx.py";
+        }
+        // nixpkgs.lib.optionalAttrs (system == "x86_64-linux") {
+          # GPU training: FHS env + upstream PyPI wheels (the linux torch
+          # wheel already bundles CUDA — nothing compiles). First run
+          # bootstraps .venv via uv; afterwards `make` picks it up
+          # automatically. Requires an NVIDIA driver installed
+          # (NixOS: /run/opengl-driver is passed through).
+          cuda =
+            let
+              fhs = pkgs.buildFHSEnv {
+                name = "fidel-cuda";
+                targetPkgs =
+                  p: with p; [
+                    uv
+                    git
+                    gnumake
+                    stdenv.cc.cc.lib
+                    zlib
+                    openssl
+                    libGL
+                    glib
+                  ];
+                runScript = pkgs.writeShellScript "fidel-cuda" ''
+                  root="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+                  cd "$root"
+                  if [ ! -x .venv/bin/python ]; then
+                    echo "bootstrapping .venv via uv (first run only)…"
+                    uv venv --python 3.13 .venv
+                    uv pip install --python .venv/bin/python -r training/requirements.txt
+                  fi
+                  # NVIDIA driver libs (libcuda.so) live outside the FHS env on NixOS
+                  export LD_LIBRARY_PATH="/run/opengl-driver/lib''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+                  . .venv/bin/activate
+                  echo "fidel-cuda ready — e.g. 'make data train eval export' or 'python training/train.py'"
+                  exec bash "$@"
+                '';
+              };
+            in
+            {
+              type = "app";
+              program = "${fhs}/bin/fidel-cuda";
+            };
 
           # serve the app without docker
           web = {

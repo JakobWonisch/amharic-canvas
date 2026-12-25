@@ -38,7 +38,6 @@ The repo has a `flake.nix` — no local Python install needed:
 
 ```sh
 nix develop            # CPU dev shell (torch, pillow, onnx, ...)
-nix develop .#cuda     # GPU shell via torch-bin wheels (x86_64, unfree)
 nix run .#web          # serve the app on :8080 (no docker)
 
 # or run pipeline steps directly from the repo root:
@@ -48,6 +47,29 @@ nix run .#train -- --epochs 30
 nix run .#eval
 nix run .#export
 ```
+
+#### GPU training (x86_64, NVIDIA)
+
+```sh
+nix run .#cuda         # FHS env; first run bootstraps .venv with upstream
+                       # PyPI wheels (torch already bundles CUDA — nothing
+                       # compiles), then drops into a bash shell
+make data train eval export   # inside that shell
+```
+
+Requires an NVIDIA driver; `/run/opengl-driver/lib` is added to
+`LD_LIBRARY_PATH` automatically (NixOS default location for `libcuda.so`).
+The `.venv` is shared with the CPU path — delete it to switch variants.
+
+PyPI's `torch` wheel tracks the newest CUDA, which needs a recent driver.
+If `torch.cuda.is_available()` reports the driver too old, reinstall a
+wheel built for an older CUDA, e.g.:
+
+```sh
+uv pip install --python .venv/bin/python torch torchvision \
+  --index-url https://download.pytorch.org/whl/cu128
+```
+
 
 Fonts whose filename matches `--val-fonts` (default `NotoSerifEthiopic`) are
 held out for validation. Drop extra `.ttf`/`.otf` files into
