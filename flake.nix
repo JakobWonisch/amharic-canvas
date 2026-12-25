@@ -99,7 +99,28 @@
                   if [ ! -x .venv/bin/python ]; then
                     echo "bootstrapping .venv via uv (first run only)…"
                     uv venv --python 3.13 .venv
-                    uv pip install --python .venv/bin/python -r training/requirements.txt
+
+                    # Match wheels to the installed driver's CUDA level:
+                    # nvidia-smi reports the highest CUDA the driver supports.
+                    smi="$(command -v nvidia-smi || echo /run/opengl-driver/bin/nvidia-smi)"
+                    cap="$("$smi" 2>/dev/null | sed -n 's/.*CUDA Version: \([0-9.]*\).*/\1/p' | head -1)"
+                    case "$cap" in
+                      "" | 13.* | 14.*)
+                        pip_extra=() ;;  # default PyPI wheels (newest CUDA)
+                      12.8* | 12.9*)
+                        # cu128 maxes out at torch 2.11 / torchvision 0.26
+                        pip_extra=(
+                          "torch==2.11.0+cu128" "torchvision==0.26.0+cu128"
+                          --extra-index-url https://download.pytorch.org/whl/cu128
+                        ) ;;
+                      *)
+                        echo "warning: driver CUDA '$cap' — installing default wheels;"
+                        echo "  if torch.cuda.is_available() is False, pin a matching"
+                        echo "  wheel per README (GPU training section)"
+                        pip_extra=() ;;
+                    esac
+                    uv pip install --python .venv/bin/python \
+                      -r training/requirements.txt "''${pip_extra[@]}"
                   fi
                   # NVIDIA driver libs (libcuda.so) live outside the FHS env on NixOS
                   export LD_LIBRARY_PATH="/run/opengl-driver/lib''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"

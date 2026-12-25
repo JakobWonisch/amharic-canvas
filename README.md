@@ -62,12 +62,15 @@ Requires an NVIDIA driver; `/run/opengl-driver/lib` is added to
 The `.venv` is shared with the CPU path — delete it to switch variants.
 
 PyPI's `torch` wheel tracks the newest CUDA, which needs a recent driver.
-If `torch.cuda.is_available()` reports the driver too old, reinstall a
-wheel built for an older CUDA, e.g.:
+The bootstrap checks `nvidia-smi` and pins an older wheel automatically
+when needed (driver CUDA 12.8/12.9 → `torch==2.11.0+cu128`). If
+`torch.cuda.is_available()` is still False, reinstall a matching wheel:
 
 ```sh
-uv pip install --python .venv/bin/python torch torchvision \
-  --index-url https://download.pytorch.org/whl/cu128
+uv pip install --python .venv/bin/python \
+  "torch==2.11.0+cu128" "torchvision==0.26.0+cu128" \
+  -r training/requirements.txt \
+  --extra-index-url https://download.pytorch.org/whl/cu128
 ```
 
 
