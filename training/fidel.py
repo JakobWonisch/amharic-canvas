@@ -32,48 +32,47 @@ FAMILIES: list[tuple[int, str]] = [
     (0x1230, "s"),
     (0x1238, "š"),
     (0x1240, "q"),
-    (0x1250, "b"),
-    (0x1258, "v"),
-    (0x1260, "t"),
-    (0x1268, "č"),
-    (0x1270, "ḫ"),
-    (0x1280, "n"),
-    (0x1288, "ñ"),
-    (0x1290, "ʾ"),
-    (0x1298, "k"),
-    (0x12A8, "x"),
-    (0x12B8, "w"),
-    (0x12C0, "ʿ"),
-    (0x12C8, "z"),
-    (0x12D0, "ž"),
-    (0x12D8, "y"),
-    (0x12E0, "d"),
-    (0x12F0, "ǧ"),
-    (0x12F8, "g"),
-    (0x1308, "ṭ"),
-    (0x1310, "č̣"),
-    (0x1318, "p̣"),
-    (0x1320, "ṣ"),
-    (0x1328, "ṣ́"),
-    (0x1330, "f"),
-    (0x1338, "p"),
+    (0x1260, "b"),
+    (0x1268, "v"),
+    (0x1270, "t"),
+    (0x1278, "č"),
+    (0x1280, "ḫ"),
+    (0x1290, "n"),
+    (0x1298, "ñ"),
+    (0x12A0, "ʾ"),
+    (0x12A8, "k"),
+    (0x12B8, "x"),
+    (0x12C8, "w"),
+    (0x12D0, "ʿ"),
+    (0x12D8, "z"),
+    (0x12E0, "ž"),
+    (0x12E8, "y"),
+    (0x12F0, "d"),
+    (0x1300, "ǧ"),
+    (0x1308, "g"),
+    (0x1320, "ṭ"),
+    (0x1328, "č̣"),
+    (0x1330, "p̣"),
+    (0x1338, "ṣ"),
+    (0x1340, "ṣ́"),
+    (0x1348, "f"),
+    (0x1350, "p"),
 ]
 
 # Labiovelar series: five forms each at columns 0, 2, 3, 4, 5 of their row.
 # (codepoints, transliterated consonant)
 LABIOVELARS: list[tuple[list[int], str]] = [
     ([0x1248, 0x124A, 0x124B, 0x124C, 0x124D], "qʷ"),
-    ([0x1278, 0x127A, 0x127B, 0x127C, 0x127D], "ḫʷ"),
-    ([0x12A0, 0x12A2, 0x12A3, 0x12A4, 0x12A5], "kʷ"),
-    ([0x12B0, 0x12B2, 0x12B3, 0x12B4, 0x12B5], "xʷ"),
-    ([0x1300, 0x1302, 0x1303, 0x1304, 0x1305], "gʷ"),
+    ([0x1288, 0x128A, 0x128B, 0x128C, 0x128D], "ḫʷ"),
+    ([0x12B0, 0x12B2, 0x12B3, 0x12B4, 0x12B5], "kʷ"),
+    ([0x12C0, 0x12C2, 0x12C3, 0x12C4, 0x12C5], "xʷ"),
+    ([0x1310, 0x1312, 0x1313, 0x1314, 0x1315], "gʷ"),
 ]
 LABIOVELAR_VOWELS = ["e", "i", "a", "ē", ""]
 
 
-# Forms that are real codepoints but unused in Amharic and missing from all
-# common fonts — kept for index stability, excluded from practice.
-RARE = {0x1259, 0x125E, 0x1289, 0x128E, 0x12C1, 0x12C6, 0x1311, 0x1316}
+# Optional set of codepoints kept for index stability but excluded from practice.
+RARE: set[int] = set()
 
 
 @dataclass(frozen=True)
