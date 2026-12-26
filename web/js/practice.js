@@ -6,15 +6,16 @@
 "use strict";
 
 /* German phonetic spelling per consonant family (regular letters, no IPA):
-   ejectives collapse onto their plain counterparts (q->k, ṭ->t, ...) since
-   German can't spell them; the form number and Peek resolve ambiguity. */
+   palatals get German digraphs (š->sch, č->tsch, ...); consonants German
+   can't distinguish keep their transliteration mark (ḥ, ś, ṭ, ...) so no
+   two families collapse to the same spelling. */
 const DE_CONS = {
-  h: "h", l: "l", "ḥ": "h", m: "m", "ś": "s", r: "r", s: "s", "š": "sch",
-  q: "k", b: "b", v: "w", t: "t", "č": "tsch", "ḫ": "ch", n: "n", "ñ": "nj",
-  "ʾ": "", k: "k", x: "ch", w: "w", "ʿ": "", z: "s", "ž": "sch", y: "j",
-  d: "d", "ǧ": "dsch", g: "g", "ṭ": "t", "č̣": "tsch", "p̣": "p",
-  "ṣ": "z", "ṣ́": "z", f: "f", p: "p",
-  "qʷ": "kw", "ḫʷ": "chw", "kʷ": "kw", "xʷ": "chw", "gʷ": "gw",
+  h: "h", l: "l", "ḥ": "ḥ", m: "m", "ś": "ś", r: "r", s: "s", "š": "sch",
+  q: "q", b: "b", v: "v", t: "t", "č": "tsch", "ḫ": "ḫ", n: "n", "ñ": "nj",
+  "ʾ": "ʾ", k: "k", x: "ch", w: "w", "ʿ": "ʿ", z: "z", "ž": "ž", y: "j",
+  d: "d", "ǧ": "dsch", g: "g", "ṭ": "ṭ", "č̣": "č̣", "p̣": "p̣",
+  "ṣ": "ṣ", "ṣ́": "ṣ́", f: "f", p: "p",
+  "qʷ": "qw", "ḫʷ": "ḫw", "kʷ": "kw", "xʷ": "chw", "gʷ": "gw",
 };
 
 /* Orders 1–7 -> German vowel spelling. Orders 1 and 6 are the same vowel
@@ -29,7 +30,8 @@ const ORDINALS = ["1st", "2nd", "3rd", "4th", "5th", "6th", "7th"];
 function phonetic(l) {
   if (l.extended) return DE_CONS[l.family] + DE_LV_VOW[l.name.slice(l.family.length)];
   /* The አ and ዐ rows carry vowels themselves: their 1st order is "a". */
-  if ((l.family === "ʾ" || l.family === "ʿ") && l.order === 1) return "a";
+  if ((l.family === "ʾ" || l.family === "ʿ") && l.order === 1)
+    return DE_CONS[l.family] + "a";
   return (DE_CONS[l.family] ?? l.family) + DE_VOW[l.order - 1];
 }
 
@@ -45,9 +47,9 @@ const LV_PARENT = new Map(FIDEL_LABIOVELARS.map(([cps, c]) => [cps[0] - 8, c]));
 const FAMILIES = FIDEL_FAMILIES.flatMap(([base, c]) =>
   LV_PARENT.has(base) ? [c, LV_PARENT.get(base)] : [c]);
 
-/* German spelling label per family. The አ/ዐ vowel-carrier rows have no
-   consonant to spell, so they go by their first form: "a". */
-const deLabel = (fam) => DE_CONS[fam] || "a";
+/* German spelling label per family — what the settings list shows
+   and what the German sort orders by. */
+const deLabel = (fam) => DE_CONS[fam] ?? fam;
 
 let sortMode = localStorage.getItem(SORT_KEY) === "german" ? "german" : "fidel";
 
