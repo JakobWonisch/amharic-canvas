@@ -24,6 +24,7 @@ import argparse
 import csv
 import random
 import shutil
+import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -204,12 +205,23 @@ def main() -> None:
     rng = random.Random(args.seed)
     np.random.seed(args.seed)
 
-    for split in ("train", "val"):
-        shutil.rmtree(Path(args.out) / split, ignore_errors=True)
+    out = Path(args.out)
+    if args.handwriting_dir:
+        out_r = out.resolve()
+        hw_r = Path(args.handwriting_dir).resolve()
+        if out_r == hw_r or out_r in hw_r.parents:
+            raise SystemExit("--out must not overlap --handwriting-dir")
 
-    n = generate_font_data(args, rng)
-    n += merge_handwriting(args)
-    print(f"done: {n} images -> {args.out}")
+    out.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=out, prefix=".tmp_") as tmp:
+        args.out = tmp
+        n = generate_font_data(args, rng)
+        n += merge_handwriting(args)
+        for split in ("train", "val"):
+            dst = out / split
+            shutil.rmtree(dst, ignore_errors=True)
+            (Path(tmp) / split).rename(dst)
+    print(f"done: {n} images -> {out}")
 
 
 if __name__ == "__main__":
