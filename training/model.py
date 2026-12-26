@@ -8,6 +8,8 @@ import torch
 import torch.nn as nn
 from torchvision import datasets, transforms
 
+from fidel import LABELS
+
 IMAGE_SIZE = 64
 
 
@@ -86,6 +88,7 @@ def save_checkpoint(
         {
             "state_dict": model.state_dict(),
             "num_classes": num_classes,
+            "labels": [l.char for l in LABELS],
             "image_size": size,
             "epoch": epoch,
             "val_acc": acc,
@@ -96,6 +99,11 @@ def save_checkpoint(
 
 def load_checkpoint(path: Path, device: torch.device) -> tuple[FidelNet, dict]:
     ckpt = torch.load(path, map_location=device, weights_only=True)
+    expected_labels = [l.char for l in LABELS]
+    if ckpt.get("labels") != expected_labels:
+        raise SystemExit(
+            f"checkpoint {path} labels do not match training/fidel.py — retrain before evaluating or exporting"
+        )
     model = FidelNet(ckpt["num_classes"]).to(device)
     model.load_state_dict(ckpt["state_dict"])
     model.eval()
