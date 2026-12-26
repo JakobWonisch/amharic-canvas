@@ -506,7 +506,7 @@
       "rare": false
     },
     {
-      "char": "ቐ",
+      "char": "በ",
       "name": "be",
       "family": "b",
       "order": 1,
@@ -514,7 +514,7 @@
       "rare": false
     },
     {
-      "char": "ቑ",
+      "char": "ቡ",
       "name": "bu",
       "family": "b",
       "order": 2,
@@ -522,7 +522,7 @@
       "rare": false
     },
     {
-      "char": "ቒ",
+      "char": "ቢ",
       "name": "bi",
       "family": "b",
       "order": 3,
@@ -530,7 +530,7 @@
       "rare": false
     },
     {
-      "char": "ቓ",
+      "char": "ባ",
       "name": "ba",
       "family": "b",
       "order": 4,
@@ -538,7 +538,7 @@
       "rare": false
     },
     {
-      "char": "ቔ",
+      "char": "ቤ",
       "name": "bē",
       "family": "b",
       "order": 5,
@@ -546,7 +546,7 @@
       "rare": false
     },
     {
-      "char": "ቕ",
+      "char": "ብ",
       "name": "b",
       "family": "b",
       "order": 6,
@@ -554,7 +554,7 @@
       "rare": false
     },
     {
-      "char": "ቖ",
+      "char": "ቦ",
       "name": "bo",
       "family": "b",
       "order": 7,
@@ -562,7 +562,7 @@
       "rare": false
     },
     {
-      "char": "ቘ",
+      "char": "ቨ",
       "name": "ve",
       "family": "v",
       "order": 1,
@@ -570,15 +570,15 @@
       "rare": false
     },
     {
-      "char": "቙",
+      "char": "ቩ",
       "name": "vu",
       "family": "v",
       "order": 2,
       "extended": false,
-      "rare": true
+      "rare": false
     },
     {
-      "char": "ቚ",
+      "char": "ቪ",
       "name": "vi",
       "family": "v",
       "order": 3,
@@ -586,7 +586,7 @@
       "rare": false
     },
     {
-      "char": "ቛ",
+      "char": "ቫ",
       "name": "va",
       "family": "v",
       "order": 4,
@@ -594,7 +594,7 @@
       "rare": false
     },
     {
-      "char": "ቜ",
+      "char": "ቬ",
       "name": "vē",
       "family": "v",
       "order": 5,
@@ -602,7 +602,7 @@
       "rare": false
     },
     {
-      "char": "ቝ",
+      "char": "ቭ",
       "name": "v",
       "family": "v",
       "order": 6,
@@ -610,15 +610,15 @@
       "rare": false
     },
     {
-      "char": "቞",
+      "char": "ቮ",
       "name": "vo",
       "family": "v",
       "order": 7,
       "extended": false,
-      "rare": true
+      "rare": false
     },
     {
-      "char": "በ",
+      "char": "ተ",
       "name": "te",
       "family": "t",
       "order": 1,
@@ -626,7 +626,7 @@
       "rare": false
     },
     {
-      "char": "ቡ",
+      "char": "ቱ",
       "name": "tu",
       "family": "t",
       "order": 2,
@@ -634,7 +634,7 @@
       "rare": false
     },
     {
-      "char": "ቢ",
+      "char": "ቲ",
       "name": "ti",
       "family": "t",
       "order": 3,
@@ -642,7 +642,7 @@
       "rare": false
     },
     {
-      "char": "ባ",
+      "char": "ታ",
       "name": "ta",
       "family": "t",
       "order": 4,
@@ -650,7 +650,7 @@
       "rare": false
     },
     {
-      "char": "ቤ",
+      "char": "ቴ",
       "name": "tē",
       "family": "t",
       "order": 5,
@@ -658,7 +658,7 @@
       "rare": false
     },
     {
-      "char": "ብ",
+      "char": "ት",
       "name": "t",
       "family": "t",
       "order": 6,
@@ -666,7 +666,7 @@
       "rare": false
     },
     {
-      "char": "ቦ",
+      "char": "ቶ",
       "name": "to",
       "family": "t",
       "order": 7,
@@ -674,7 +674,7 @@
       "rare": false
     },
     {
-      "char": "ቨ",
+      "char": "ቸ",
       "name": "če",
       "family": "č",
       "order": 1,
@@ -682,7 +682,7 @@
       "rare": false
     },
     {
-      "char": "ቩ",
+      "char": "ቹ",
       "name": "ču",
       "family": "č",
       "order": 2,
@@ -690,7 +690,7 @@
       "rare": false
     },
     {
-      "char": "ቪ",
+      "char": "ቺ",
       "name": "či",
       "family": "č",
       "order": 3,
@@ -698,7 +698,7 @@
       "rare": false
     },
     {
-      "char": "ቫ",
+      "char": "ቻ",
       "name": "ča",
       "family": "č",
       "order": 4,
@@ -706,7 +706,7 @@
       "rare": false
     },
     {
-      "char": "ቬ",
+      "char": "ቼ",
       "name": "čē",
       "family": "č",
       "order": 5,
@@ -714,7 +714,7 @@
       "rare": false
     },
     {
-      "char": "ቭ",
+      "char": "ች",
       "name": "č",
       "family": "č",
       "order": 6,
@@ -722,7 +722,7 @@
       "rare": false
     },
     {
-      "char": "ቮ",
+      "char": "ቾ",
       "name": "čo",
       "family": "č",
       "order": 7,
@@ -730,7 +730,7 @@
       "rare": false
     },
     {
-      "char": "ተ",
+      "char": "ኀ",
       "name": "ḫe",
       "family": "ḫ",
       "order": 1,
@@ -738,7 +738,7 @@
       "rare": false
     },
     {
-      "char": "ቱ",
+      "char": "ኁ",
       "name": "ḫu",
       "family": "ḫ",
       "order": 2,
@@ -746,7 +746,7 @@
       "rare": false
     },
     {
-      "char": "ቲ",
+      "char": "ኂ",
       "name": "ḫi",
       "family": "ḫ",
       "order": 3,
@@ -754,7 +754,7 @@
       "rare": false
     },
     {
-      "char": "ታ",
+      "char": "ኃ",
       "name": "ḫa",
       "family": "ḫ",
       "order": 4,
@@ -762,7 +762,7 @@
       "rare": false
     },
     {
-      "char": "ቴ",
+      "char": "ኄ",
       "name": "ḫē",
       "family": "ḫ",
       "order": 5,
@@ -770,7 +770,7 @@
       "rare": false
     },
     {
-      "char": "ት",
+      "char": "ኅ",
       "name": "ḫ",
       "family": "ḫ",
       "order": 6,
@@ -778,7 +778,7 @@
       "rare": false
     },
     {
-      "char": "ቶ",
+      "char": "ኆ",
       "name": "ḫo",
       "family": "ḫ",
       "order": 7,
@@ -786,7 +786,7 @@
       "rare": false
     },
     {
-      "char": "ኀ",
+      "char": "ነ",
       "name": "ne",
       "family": "n",
       "order": 1,
@@ -794,7 +794,7 @@
       "rare": false
     },
     {
-      "char": "ኁ",
+      "char": "ኑ",
       "name": "nu",
       "family": "n",
       "order": 2,
@@ -802,7 +802,7 @@
       "rare": false
     },
     {
-      "char": "ኂ",
+      "char": "ኒ",
       "name": "ni",
       "family": "n",
       "order": 3,
@@ -810,7 +810,7 @@
       "rare": false
     },
     {
-      "char": "ኃ",
+      "char": "ና",
       "name": "na",
       "family": "n",
       "order": 4,
@@ -818,7 +818,7 @@
       "rare": false
     },
     {
-      "char": "ኄ",
+      "char": "ኔ",
       "name": "nē",
       "family": "n",
       "order": 5,
@@ -826,7 +826,7 @@
       "rare": false
     },
     {
-      "char": "ኅ",
+      "char": "ን",
       "name": "n",
       "family": "n",
       "order": 6,
@@ -834,7 +834,7 @@
       "rare": false
     },
     {
-      "char": "ኆ",
+      "char": "ኖ",
       "name": "no",
       "family": "n",
       "order": 7,
@@ -842,7 +842,7 @@
       "rare": false
     },
     {
-      "char": "ኈ",
+      "char": "ኘ",
       "name": "ñe",
       "family": "ñ",
       "order": 1,
@@ -850,15 +850,15 @@
       "rare": false
     },
     {
-      "char": "኉",
+      "char": "ኙ",
       "name": "ñu",
       "family": "ñ",
       "order": 2,
       "extended": false,
-      "rare": true
+      "rare": false
     },
     {
-      "char": "ኊ",
+      "char": "ኚ",
       "name": "ñi",
       "family": "ñ",
       "order": 3,
@@ -866,7 +866,7 @@
       "rare": false
     },
     {
-      "char": "ኋ",
+      "char": "ኛ",
       "name": "ña",
       "family": "ñ",
       "order": 4,
@@ -874,7 +874,7 @@
       "rare": false
     },
     {
-      "char": "ኌ",
+      "char": "ኜ",
       "name": "ñē",
       "family": "ñ",
       "order": 5,
@@ -882,7 +882,7 @@
       "rare": false
     },
     {
-      "char": "ኍ",
+      "char": "ኝ",
       "name": "ñ",
       "family": "ñ",
       "order": 6,
@@ -890,15 +890,15 @@
       "rare": false
     },
     {
-      "char": "኎",
+      "char": "ኞ",
       "name": "ño",
       "family": "ñ",
       "order": 7,
       "extended": false,
-      "rare": true
+      "rare": false
     },
     {
-      "char": "ነ",
+      "char": "አ",
       "name": "ʾe",
       "family": "ʾ",
       "order": 1,
@@ -906,7 +906,7 @@
       "rare": false
     },
     {
-      "char": "ኑ",
+      "char": "ኡ",
       "name": "ʾu",
       "family": "ʾ",
       "order": 2,
@@ -914,7 +914,7 @@
       "rare": false
     },
     {
-      "char": "ኒ",
+      "char": "ኢ",
       "name": "ʾi",
       "family": "ʾ",
       "order": 3,
@@ -922,7 +922,7 @@
       "rare": false
     },
     {
-      "char": "ና",
+      "char": "ኣ",
       "name": "ʾa",
       "family": "ʾ",
       "order": 4,
@@ -930,7 +930,7 @@
       "rare": false
     },
     {
-      "char": "ኔ",
+      "char": "ኤ",
       "name": "ʾē",
       "family": "ʾ",
       "order": 5,
@@ -938,7 +938,7 @@
       "rare": false
     },
     {
-      "char": "ን",
+      "char": "እ",
       "name": "ʾ",
       "family": "ʾ",
       "order": 6,
@@ -946,7 +946,7 @@
       "rare": false
     },
     {
-      "char": "ኖ",
+      "char": "ኦ",
       "name": "ʾo",
       "family": "ʾ",
       "order": 7,
@@ -954,7 +954,7 @@
       "rare": false
     },
     {
-      "char": "ኘ",
+      "char": "ከ",
       "name": "ke",
       "family": "k",
       "order": 1,
@@ -962,7 +962,7 @@
       "rare": false
     },
     {
-      "char": "ኙ",
+      "char": "ኩ",
       "name": "ku",
       "family": "k",
       "order": 2,
@@ -970,7 +970,7 @@
       "rare": false
     },
     {
-      "char": "ኚ",
+      "char": "ኪ",
       "name": "ki",
       "family": "k",
       "order": 3,
@@ -978,7 +978,7 @@
       "rare": false
     },
     {
-      "char": "ኛ",
+      "char": "ካ",
       "name": "ka",
       "family": "k",
       "order": 4,
@@ -986,7 +986,7 @@
       "rare": false
     },
     {
-      "char": "ኜ",
+      "char": "ኬ",
       "name": "kē",
       "family": "k",
       "order": 5,
@@ -994,7 +994,7 @@
       "rare": false
     },
     {
-      "char": "ኝ",
+      "char": "ክ",
       "name": "k",
       "family": "k",
       "order": 6,
@@ -1002,7 +1002,7 @@
       "rare": false
     },
     {
-      "char": "ኞ",
+      "char": "ኮ",
       "name": "ko",
       "family": "k",
       "order": 7,
@@ -1010,7 +1010,7 @@
       "rare": false
     },
     {
-      "char": "ከ",
+      "char": "ኸ",
       "name": "xe",
       "family": "x",
       "order": 1,
@@ -1018,7 +1018,7 @@
       "rare": false
     },
     {
-      "char": "ኩ",
+      "char": "ኹ",
       "name": "xu",
       "family": "x",
       "order": 2,
@@ -1026,7 +1026,7 @@
       "rare": false
     },
     {
-      "char": "ኪ",
+      "char": "ኺ",
       "name": "xi",
       "family": "x",
       "order": 3,
@@ -1034,7 +1034,7 @@
       "rare": false
     },
     {
-      "char": "ካ",
+      "char": "ኻ",
       "name": "xa",
       "family": "x",
       "order": 4,
@@ -1042,7 +1042,7 @@
       "rare": false
     },
     {
-      "char": "ኬ",
+      "char": "ኼ",
       "name": "xē",
       "family": "x",
       "order": 5,
@@ -1050,7 +1050,7 @@
       "rare": false
     },
     {
-      "char": "ክ",
+      "char": "ኽ",
       "name": "x",
       "family": "x",
       "order": 6,
@@ -1058,7 +1058,7 @@
       "rare": false
     },
     {
-      "char": "ኮ",
+      "char": "ኾ",
       "name": "xo",
       "family": "x",
       "order": 7,
@@ -1066,7 +1066,7 @@
       "rare": false
     },
     {
-      "char": "ኸ",
+      "char": "ወ",
       "name": "we",
       "family": "w",
       "order": 1,
@@ -1074,7 +1074,7 @@
       "rare": false
     },
     {
-      "char": "ኹ",
+      "char": "ዉ",
       "name": "wu",
       "family": "w",
       "order": 2,
@@ -1082,7 +1082,7 @@
       "rare": false
     },
     {
-      "char": "ኺ",
+      "char": "ዊ",
       "name": "wi",
       "family": "w",
       "order": 3,
@@ -1090,7 +1090,7 @@
       "rare": false
     },
     {
-      "char": "ኻ",
+      "char": "ዋ",
       "name": "wa",
       "family": "w",
       "order": 4,
@@ -1098,7 +1098,7 @@
       "rare": false
     },
     {
-      "char": "ኼ",
+      "char": "ዌ",
       "name": "wē",
       "family": "w",
       "order": 5,
@@ -1106,7 +1106,7 @@
       "rare": false
     },
     {
-      "char": "ኽ",
+      "char": "ው",
       "name": "w",
       "family": "w",
       "order": 6,
@@ -1114,7 +1114,7 @@
       "rare": false
     },
     {
-      "char": "ኾ",
+      "char": "ዎ",
       "name": "wo",
       "family": "w",
       "order": 7,
@@ -1122,7 +1122,7 @@
       "rare": false
     },
     {
-      "char": "ዀ",
+      "char": "ዐ",
       "name": "ʿe",
       "family": "ʿ",
       "order": 1,
@@ -1130,15 +1130,15 @@
       "rare": false
     },
     {
-      "char": "዁",
+      "char": "ዑ",
       "name": "ʿu",
       "family": "ʿ",
       "order": 2,
       "extended": false,
-      "rare": true
+      "rare": false
     },
     {
-      "char": "ዂ",
+      "char": "ዒ",
       "name": "ʿi",
       "family": "ʿ",
       "order": 3,
@@ -1146,7 +1146,7 @@
       "rare": false
     },
     {
-      "char": "ዃ",
+      "char": "ዓ",
       "name": "ʿa",
       "family": "ʿ",
       "order": 4,
@@ -1154,7 +1154,7 @@
       "rare": false
     },
     {
-      "char": "ዄ",
+      "char": "ዔ",
       "name": "ʿē",
       "family": "ʿ",
       "order": 5,
@@ -1162,7 +1162,7 @@
       "rare": false
     },
     {
-      "char": "ዅ",
+      "char": "ዕ",
       "name": "ʿ",
       "family": "ʿ",
       "order": 6,
@@ -1170,15 +1170,15 @@
       "rare": false
     },
     {
-      "char": "዆",
+      "char": "ዖ",
       "name": "ʿo",
       "family": "ʿ",
       "order": 7,
       "extended": false,
-      "rare": true
+      "rare": false
     },
     {
-      "char": "ወ",
+      "char": "ዘ",
       "name": "ze",
       "family": "z",
       "order": 1,
@@ -1186,7 +1186,7 @@
       "rare": false
     },
     {
-      "char": "ዉ",
+      "char": "ዙ",
       "name": "zu",
       "family": "z",
       "order": 2,
@@ -1194,7 +1194,7 @@
       "rare": false
     },
     {
-      "char": "ዊ",
+      "char": "ዚ",
       "name": "zi",
       "family": "z",
       "order": 3,
@@ -1202,7 +1202,7 @@
       "rare": false
     },
     {
-      "char": "ዋ",
+      "char": "ዛ",
       "name": "za",
       "family": "z",
       "order": 4,
@@ -1210,7 +1210,7 @@
       "rare": false
     },
     {
-      "char": "ዌ",
+      "char": "ዜ",
       "name": "zē",
       "family": "z",
       "order": 5,
@@ -1218,7 +1218,7 @@
       "rare": false
     },
     {
-      "char": "ው",
+      "char": "ዝ",
       "name": "z",
       "family": "z",
       "order": 6,
@@ -1226,7 +1226,7 @@
       "rare": false
     },
     {
-      "char": "ዎ",
+      "char": "ዞ",
       "name": "zo",
       "family": "z",
       "order": 7,
@@ -1234,7 +1234,7 @@
       "rare": false
     },
     {
-      "char": "ዐ",
+      "char": "ዠ",
       "name": "že",
       "family": "ž",
       "order": 1,
@@ -1242,7 +1242,7 @@
       "rare": false
     },
     {
-      "char": "ዑ",
+      "char": "ዡ",
       "name": "žu",
       "family": "ž",
       "order": 2,
@@ -1250,7 +1250,7 @@
       "rare": false
     },
     {
-      "char": "ዒ",
+      "char": "ዢ",
       "name": "ži",
       "family": "ž",
       "order": 3,
@@ -1258,7 +1258,7 @@
       "rare": false
     },
     {
-      "char": "ዓ",
+      "char": "ዣ",
       "name": "ža",
       "family": "ž",
       "order": 4,
@@ -1266,7 +1266,7 @@
       "rare": false
     },
     {
-      "char": "ዔ",
+      "char": "ዤ",
       "name": "žē",
       "family": "ž",
       "order": 5,
@@ -1274,7 +1274,7 @@
       "rare": false
     },
     {
-      "char": "ዕ",
+      "char": "ዥ",
       "name": "ž",
       "family": "ž",
       "order": 6,
@@ -1282,7 +1282,7 @@
       "rare": false
     },
     {
-      "char": "ዖ",
+      "char": "ዦ",
       "name": "žo",
       "family": "ž",
       "order": 7,
@@ -1290,7 +1290,7 @@
       "rare": false
     },
     {
-      "char": "ዘ",
+      "char": "የ",
       "name": "ye",
       "family": "y",
       "order": 1,
@@ -1298,7 +1298,7 @@
       "rare": false
     },
     {
-      "char": "ዙ",
+      "char": "ዩ",
       "name": "yu",
       "family": "y",
       "order": 2,
@@ -1306,7 +1306,7 @@
       "rare": false
     },
     {
-      "char": "ዚ",
+      "char": "ዪ",
       "name": "yi",
       "family": "y",
       "order": 3,
@@ -1314,7 +1314,7 @@
       "rare": false
     },
     {
-      "char": "ዛ",
+      "char": "ያ",
       "name": "ya",
       "family": "y",
       "order": 4,
@@ -1322,7 +1322,7 @@
       "rare": false
     },
     {
-      "char": "ዜ",
+      "char": "ዬ",
       "name": "yē",
       "family": "y",
       "order": 5,
@@ -1330,7 +1330,7 @@
       "rare": false
     },
     {
-      "char": "ዝ",
+      "char": "ይ",
       "name": "y",
       "family": "y",
       "order": 6,
@@ -1338,7 +1338,7 @@
       "rare": false
     },
     {
-      "char": "ዞ",
+      "char": "ዮ",
       "name": "yo",
       "family": "y",
       "order": 7,
@@ -1346,7 +1346,7 @@
       "rare": false
     },
     {
-      "char": "ዠ",
+      "char": "ደ",
       "name": "de",
       "family": "d",
       "order": 1,
@@ -1354,7 +1354,7 @@
       "rare": false
     },
     {
-      "char": "ዡ",
+      "char": "ዱ",
       "name": "du",
       "family": "d",
       "order": 2,
@@ -1362,7 +1362,7 @@
       "rare": false
     },
     {
-      "char": "ዢ",
+      "char": "ዲ",
       "name": "di",
       "family": "d",
       "order": 3,
@@ -1370,7 +1370,7 @@
       "rare": false
     },
     {
-      "char": "ዣ",
+      "char": "ዳ",
       "name": "da",
       "family": "d",
       "order": 4,
@@ -1378,7 +1378,7 @@
       "rare": false
     },
     {
-      "char": "ዤ",
+      "char": "ዴ",
       "name": "dē",
       "family": "d",
       "order": 5,
@@ -1386,7 +1386,7 @@
       "rare": false
     },
     {
-      "char": "ዥ",
+      "char": "ድ",
       "name": "d",
       "family": "d",
       "order": 6,
@@ -1394,7 +1394,7 @@
       "rare": false
     },
     {
-      "char": "ዦ",
+      "char": "ዶ",
       "name": "do",
       "family": "d",
       "order": 7,
@@ -1402,7 +1402,7 @@
       "rare": false
     },
     {
-      "char": "ደ",
+      "char": "ጀ",
       "name": "ǧe",
       "family": "ǧ",
       "order": 1,
@@ -1410,7 +1410,7 @@
       "rare": false
     },
     {
-      "char": "ዱ",
+      "char": "ጁ",
       "name": "ǧu",
       "family": "ǧ",
       "order": 2,
@@ -1418,7 +1418,7 @@
       "rare": false
     },
     {
-      "char": "ዲ",
+      "char": "ጂ",
       "name": "ǧi",
       "family": "ǧ",
       "order": 3,
@@ -1426,7 +1426,7 @@
       "rare": false
     },
     {
-      "char": "ዳ",
+      "char": "ጃ",
       "name": "ǧa",
       "family": "ǧ",
       "order": 4,
@@ -1434,7 +1434,7 @@
       "rare": false
     },
     {
-      "char": "ዴ",
+      "char": "ጄ",
       "name": "ǧē",
       "family": "ǧ",
       "order": 5,
@@ -1442,7 +1442,7 @@
       "rare": false
     },
     {
-      "char": "ድ",
+      "char": "ጅ",
       "name": "ǧ",
       "family": "ǧ",
       "order": 6,
@@ -1450,7 +1450,7 @@
       "rare": false
     },
     {
-      "char": "ዶ",
+      "char": "ጆ",
       "name": "ǧo",
       "family": "ǧ",
       "order": 7,
@@ -1458,7 +1458,7 @@
       "rare": false
     },
     {
-      "char": "ዸ",
+      "char": "ገ",
       "name": "ge",
       "family": "g",
       "order": 1,
@@ -1466,7 +1466,7 @@
       "rare": false
     },
     {
-      "char": "ዹ",
+      "char": "ጉ",
       "name": "gu",
       "family": "g",
       "order": 2,
@@ -1474,7 +1474,7 @@
       "rare": false
     },
     {
-      "char": "ዺ",
+      "char": "ጊ",
       "name": "gi",
       "family": "g",
       "order": 3,
@@ -1482,7 +1482,7 @@
       "rare": false
     },
     {
-      "char": "ዻ",
+      "char": "ጋ",
       "name": "ga",
       "family": "g",
       "order": 4,
@@ -1490,7 +1490,7 @@
       "rare": false
     },
     {
-      "char": "ዼ",
+      "char": "ጌ",
       "name": "gē",
       "family": "g",
       "order": 5,
@@ -1498,7 +1498,7 @@
       "rare": false
     },
     {
-      "char": "ዽ",
+      "char": "ግ",
       "name": "g",
       "family": "g",
       "order": 6,
@@ -1506,7 +1506,7 @@
       "rare": false
     },
     {
-      "char": "ዾ",
+      "char": "ጎ",
       "name": "go",
       "family": "g",
       "order": 7,
@@ -1514,7 +1514,7 @@
       "rare": false
     },
     {
-      "char": "ገ",
+      "char": "ጠ",
       "name": "ṭe",
       "family": "ṭ",
       "order": 1,
@@ -1522,7 +1522,7 @@
       "rare": false
     },
     {
-      "char": "ጉ",
+      "char": "ጡ",
       "name": "ṭu",
       "family": "ṭ",
       "order": 2,
@@ -1530,7 +1530,7 @@
       "rare": false
     },
     {
-      "char": "ጊ",
+      "char": "ጢ",
       "name": "ṭi",
       "family": "ṭ",
       "order": 3,
@@ -1538,7 +1538,7 @@
       "rare": false
     },
     {
-      "char": "ጋ",
+      "char": "ጣ",
       "name": "ṭa",
       "family": "ṭ",
       "order": 4,
@@ -1546,7 +1546,7 @@
       "rare": false
     },
     {
-      "char": "ጌ",
+      "char": "ጤ",
       "name": "ṭē",
       "family": "ṭ",
       "order": 5,
@@ -1554,7 +1554,7 @@
       "rare": false
     },
     {
-      "char": "ግ",
+      "char": "ጥ",
       "name": "ṭ",
       "family": "ṭ",
       "order": 6,
@@ -1562,7 +1562,7 @@
       "rare": false
     },
     {
-      "char": "ጎ",
+      "char": "ጦ",
       "name": "ṭo",
       "family": "ṭ",
       "order": 7,
@@ -1570,7 +1570,7 @@
       "rare": false
     },
     {
-      "char": "ጐ",
+      "char": "ጨ",
       "name": "č̣e",
       "family": "č̣",
       "order": 1,
@@ -1578,15 +1578,15 @@
       "rare": false
     },
     {
-      "char": "጑",
+      "char": "ጩ",
       "name": "č̣u",
       "family": "č̣",
       "order": 2,
       "extended": false,
-      "rare": true
+      "rare": false
     },
     {
-      "char": "ጒ",
+      "char": "ጪ",
       "name": "č̣i",
       "family": "č̣",
       "order": 3,
@@ -1594,7 +1594,7 @@
       "rare": false
     },
     {
-      "char": "ጓ",
+      "char": "ጫ",
       "name": "č̣a",
       "family": "č̣",
       "order": 4,
@@ -1602,7 +1602,7 @@
       "rare": false
     },
     {
-      "char": "ጔ",
+      "char": "ጬ",
       "name": "č̣ē",
       "family": "č̣",
       "order": 5,
@@ -1610,7 +1610,7 @@
       "rare": false
     },
     {
-      "char": "ጕ",
+      "char": "ጭ",
       "name": "č̣",
       "family": "č̣",
       "order": 6,
@@ -1618,15 +1618,15 @@
       "rare": false
     },
     {
-      "char": "጖",
+      "char": "ጮ",
       "name": "č̣o",
       "family": "č̣",
       "order": 7,
       "extended": false,
-      "rare": true
+      "rare": false
     },
     {
-      "char": "ጘ",
+      "char": "ጰ",
       "name": "p̣e",
       "family": "p̣",
       "order": 1,
@@ -1634,7 +1634,7 @@
       "rare": false
     },
     {
-      "char": "ጙ",
+      "char": "ጱ",
       "name": "p̣u",
       "family": "p̣",
       "order": 2,
@@ -1642,7 +1642,7 @@
       "rare": false
     },
     {
-      "char": "ጚ",
+      "char": "ጲ",
       "name": "p̣i",
       "family": "p̣",
       "order": 3,
@@ -1650,7 +1650,7 @@
       "rare": false
     },
     {
-      "char": "ጛ",
+      "char": "ጳ",
       "name": "p̣a",
       "family": "p̣",
       "order": 4,
@@ -1658,7 +1658,7 @@
       "rare": false
     },
     {
-      "char": "ጜ",
+      "char": "ጴ",
       "name": "p̣ē",
       "family": "p̣",
       "order": 5,
@@ -1666,7 +1666,7 @@
       "rare": false
     },
     {
-      "char": "ጝ",
+      "char": "ጵ",
       "name": "p̣",
       "family": "p̣",
       "order": 6,
@@ -1674,7 +1674,7 @@
       "rare": false
     },
     {
-      "char": "ጞ",
+      "char": "ጶ",
       "name": "p̣o",
       "family": "p̣",
       "order": 7,
@@ -1682,7 +1682,7 @@
       "rare": false
     },
     {
-      "char": "ጠ",
+      "char": "ጸ",
       "name": "ṣe",
       "family": "ṣ",
       "order": 1,
@@ -1690,7 +1690,7 @@
       "rare": false
     },
     {
-      "char": "ጡ",
+      "char": "ጹ",
       "name": "ṣu",
       "family": "ṣ",
       "order": 2,
@@ -1698,7 +1698,7 @@
       "rare": false
     },
     {
-      "char": "ጢ",
+      "char": "ጺ",
       "name": "ṣi",
       "family": "ṣ",
       "order": 3,
@@ -1706,7 +1706,7 @@
       "rare": false
     },
     {
-      "char": "ጣ",
+      "char": "ጻ",
       "name": "ṣa",
       "family": "ṣ",
       "order": 4,
@@ -1714,7 +1714,7 @@
       "rare": false
     },
     {
-      "char": "ጤ",
+      "char": "ጼ",
       "name": "ṣē",
       "family": "ṣ",
       "order": 5,
@@ -1722,7 +1722,7 @@
       "rare": false
     },
     {
-      "char": "ጥ",
+      "char": "ጽ",
       "name": "ṣ",
       "family": "ṣ",
       "order": 6,
@@ -1730,7 +1730,7 @@
       "rare": false
     },
     {
-      "char": "ጦ",
+      "char": "ጾ",
       "name": "ṣo",
       "family": "ṣ",
       "order": 7,
@@ -1738,7 +1738,7 @@
       "rare": false
     },
     {
-      "char": "ጨ",
+      "char": "ፀ",
       "name": "ṣ́e",
       "family": "ṣ́",
       "order": 1,
@@ -1746,7 +1746,7 @@
       "rare": false
     },
     {
-      "char": "ጩ",
+      "char": "ፁ",
       "name": "ṣ́u",
       "family": "ṣ́",
       "order": 2,
@@ -1754,7 +1754,7 @@
       "rare": false
     },
     {
-      "char": "ጪ",
+      "char": "ፂ",
       "name": "ṣ́i",
       "family": "ṣ́",
       "order": 3,
@@ -1762,7 +1762,7 @@
       "rare": false
     },
     {
-      "char": "ጫ",
+      "char": "ፃ",
       "name": "ṣ́a",
       "family": "ṣ́",
       "order": 4,
@@ -1770,7 +1770,7 @@
       "rare": false
     },
     {
-      "char": "ጬ",
+      "char": "ፄ",
       "name": "ṣ́ē",
       "family": "ṣ́",
       "order": 5,
@@ -1778,7 +1778,7 @@
       "rare": false
     },
     {
-      "char": "ጭ",
+      "char": "ፅ",
       "name": "ṣ́",
       "family": "ṣ́",
       "order": 6,
@@ -1786,7 +1786,7 @@
       "rare": false
     },
     {
-      "char": "ጮ",
+      "char": "ፆ",
       "name": "ṣ́o",
       "family": "ṣ́",
       "order": 7,
@@ -1794,7 +1794,7 @@
       "rare": false
     },
     {
-      "char": "ጰ",
+      "char": "ፈ",
       "name": "fe",
       "family": "f",
       "order": 1,
@@ -1802,7 +1802,7 @@
       "rare": false
     },
     {
-      "char": "ጱ",
+      "char": "ፉ",
       "name": "fu",
       "family": "f",
       "order": 2,
@@ -1810,7 +1810,7 @@
       "rare": false
     },
     {
-      "char": "ጲ",
+      "char": "ፊ",
       "name": "fi",
       "family": "f",
       "order": 3,
@@ -1818,7 +1818,7 @@
       "rare": false
     },
     {
-      "char": "ጳ",
+      "char": "ፋ",
       "name": "fa",
       "family": "f",
       "order": 4,
@@ -1826,7 +1826,7 @@
       "rare": false
     },
     {
-      "char": "ጴ",
+      "char": "ፌ",
       "name": "fē",
       "family": "f",
       "order": 5,
@@ -1834,7 +1834,7 @@
       "rare": false
     },
     {
-      "char": "ጵ",
+      "char": "ፍ",
       "name": "f",
       "family": "f",
       "order": 6,
@@ -1842,7 +1842,7 @@
       "rare": false
     },
     {
-      "char": "ጶ",
+      "char": "ፎ",
       "name": "fo",
       "family": "f",
       "order": 7,
@@ -1850,7 +1850,7 @@
       "rare": false
     },
     {
-      "char": "ጸ",
+      "char": "ፐ",
       "name": "pe",
       "family": "p",
       "order": 1,
@@ -1858,7 +1858,7 @@
       "rare": false
     },
     {
-      "char": "ጹ",
+      "char": "ፑ",
       "name": "pu",
       "family": "p",
       "order": 2,
@@ -1866,7 +1866,7 @@
       "rare": false
     },
     {
-      "char": "ጺ",
+      "char": "ፒ",
       "name": "pi",
       "family": "p",
       "order": 3,
@@ -1874,7 +1874,7 @@
       "rare": false
     },
     {
-      "char": "ጻ",
+      "char": "ፓ",
       "name": "pa",
       "family": "p",
       "order": 4,
@@ -1882,7 +1882,7 @@
       "rare": false
     },
     {
-      "char": "ጼ",
+      "char": "ፔ",
       "name": "pē",
       "family": "p",
       "order": 5,
@@ -1890,7 +1890,7 @@
       "rare": false
     },
     {
-      "char": "ጽ",
+      "char": "ፕ",
       "name": "p",
       "family": "p",
       "order": 6,
@@ -1898,7 +1898,7 @@
       "rare": false
     },
     {
-      "char": "ጾ",
+      "char": "ፖ",
       "name": "po",
       "family": "p",
       "order": 7,
@@ -1946,7 +1946,7 @@
       "rare": false
     },
     {
-      "char": "ቸ",
+      "char": "ኈ",
       "name": "ḫʷe",
       "family": "ḫʷ",
       "order": 0,
@@ -1954,7 +1954,7 @@
       "rare": false
     },
     {
-      "char": "ቺ",
+      "char": "ኊ",
       "name": "ḫʷi",
       "family": "ḫʷ",
       "order": 0,
@@ -1962,7 +1962,7 @@
       "rare": false
     },
     {
-      "char": "ቻ",
+      "char": "ኋ",
       "name": "ḫʷa",
       "family": "ḫʷ",
       "order": 0,
@@ -1970,7 +1970,7 @@
       "rare": false
     },
     {
-      "char": "ቼ",
+      "char": "ኌ",
       "name": "ḫʷē",
       "family": "ḫʷ",
       "order": 0,
@@ -1978,7 +1978,7 @@
       "rare": false
     },
     {
-      "char": "ች",
+      "char": "ኍ",
       "name": "ḫʷ",
       "family": "ḫʷ",
       "order": 0,
@@ -1986,7 +1986,7 @@
       "rare": false
     },
     {
-      "char": "አ",
+      "char": "ኰ",
       "name": "kʷe",
       "family": "kʷ",
       "order": 0,
@@ -1994,7 +1994,7 @@
       "rare": false
     },
     {
-      "char": "ኢ",
+      "char": "ኲ",
       "name": "kʷi",
       "family": "kʷ",
       "order": 0,
@@ -2002,7 +2002,7 @@
       "rare": false
     },
     {
-      "char": "ኣ",
+      "char": "ኳ",
       "name": "kʷa",
       "family": "kʷ",
       "order": 0,
@@ -2010,7 +2010,7 @@
       "rare": false
     },
     {
-      "char": "ኤ",
+      "char": "ኴ",
       "name": "kʷē",
       "family": "kʷ",
       "order": 0,
@@ -2018,7 +2018,7 @@
       "rare": false
     },
     {
-      "char": "እ",
+      "char": "ኵ",
       "name": "kʷ",
       "family": "kʷ",
       "order": 0,
@@ -2026,7 +2026,7 @@
       "rare": false
     },
     {
-      "char": "ኰ",
+      "char": "ዀ",
       "name": "xʷe",
       "family": "xʷ",
       "order": 0,
@@ -2034,7 +2034,7 @@
       "rare": false
     },
     {
-      "char": "ኲ",
+      "char": "ዂ",
       "name": "xʷi",
       "family": "xʷ",
       "order": 0,
@@ -2042,7 +2042,7 @@
       "rare": false
     },
     {
-      "char": "ኳ",
+      "char": "ዃ",
       "name": "xʷa",
       "family": "xʷ",
       "order": 0,
@@ -2050,7 +2050,7 @@
       "rare": false
     },
     {
-      "char": "ኴ",
+      "char": "ዄ",
       "name": "xʷē",
       "family": "xʷ",
       "order": 0,
@@ -2058,7 +2058,7 @@
       "rare": false
     },
     {
-      "char": "ኵ",
+      "char": "ዅ",
       "name": "xʷ",
       "family": "xʷ",
       "order": 0,
@@ -2066,7 +2066,7 @@
       "rare": false
     },
     {
-      "char": "ጀ",
+      "char": "ጐ",
       "name": "gʷe",
       "family": "gʷ",
       "order": 0,
@@ -2074,7 +2074,7 @@
       "rare": false
     },
     {
-      "char": "ጂ",
+      "char": "ጒ",
       "name": "gʷi",
       "family": "gʷ",
       "order": 0,
@@ -2082,7 +2082,7 @@
       "rare": false
     },
     {
-      "char": "ጃ",
+      "char": "ጓ",
       "name": "gʷa",
       "family": "gʷ",
       "order": 0,
@@ -2090,7 +2090,7 @@
       "rare": false
     },
     {
-      "char": "ጄ",
+      "char": "ጔ",
       "name": "gʷē",
       "family": "gʷ",
       "order": 0,
@@ -2098,7 +2098,7 @@
       "rare": false
     },
     {
-      "char": "ጅ",
+      "char": "ጕ",
       "name": "gʷ",
       "family": "gʷ",
       "order": 0,
