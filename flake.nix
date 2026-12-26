@@ -141,12 +141,15 @@
               program = "${fhs}/bin/fidel-cuda";
             };
 
-          # serve the app without docker
+          # serve the app without docker; resolves the live checkout so
+          # edits are picked up on refresh (a ${./web} store path would be
+          # a snapshot frozen at flake-eval time)
           web = {
             type = "app";
             program = toString (
               pkgs.writeShellScript "fidel-web" ''
-                exec ${pkgs.python3}/bin/python -m http.server 8080 --directory ${./web}
+                root="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+                exec ${pkgs.python3}/bin/python -m http.server 8080 --directory "$root/web"
               ''
             );
           };
