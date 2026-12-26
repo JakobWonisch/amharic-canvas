@@ -247,7 +247,7 @@ function renderPreds(topIdx, probs) {
     row.className = "pred" + (l.char === App.target?.char ? " hit" : "");
     row.innerHTML =
       `<span class="pchar">${l.char}</span>` +
-      `<span class="pname">${l.name}</span>` +
+      `<span class="pname">${phonetic(l)}</span>` +
       `<span class="pbar"><span style="width:${Math.max(pct, 0.4)}%"></span></span>` +
       `<span class="pprob">${pct < 0.1 ? "<0.1" : pct.toFixed(1)}%</span>`;
     box.appendChild(row);

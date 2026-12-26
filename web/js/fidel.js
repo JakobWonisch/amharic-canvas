@@ -53,6 +53,34 @@ const FIDEL = (() => {
   return { labels };
 })();
 
+/* German phonetic spelling per consonant family (regular letters, no IPA):
+   palatals get German digraphs (š->sch, č->tsch, ...); consonants German
+   can't distinguish keep their transliteration mark (ḥ, ś, ṭ, ...) so no
+   two families collapse to the same spelling. */
+const DE_CONS = {
+  h: "h", l: "l", "ḥ": "ḥ", m: "m", "ś": "ś", r: "r", s: "s", "š": "sch",
+  q: "q", b: "b", v: "v", t: "t", "č": "tsch", "ḫ": "ḫ", n: "n", "ñ": "nj",
+  "ʾ": "ʾ", k: "k", x: "ch", w: "w", "ʿ": "ʿ", z: "z", "ž": "ž", y: "j",
+  d: "d", "ǧ": "dsch", g: "g", "ṭ": "ṭ", "č̣": "č̣", "p̣": "p̣",
+  "ṣ": "ṣ", "ṣ́": "ṣ́", f: "f", p: "p",
+  "qʷ": "qw", "ḫʷ": "ḫw", "kʷ": "kw", "xʷ": "chw", "gʷ": "gw",
+};
+
+/* Orders 1–7 -> German vowel spelling. Orders 1 and 6 are the same vowel
+   (/ɨ/, "ä"); order 5 is the pure "e". */
+const DE_VOW = ["ä", "u", "i", "a", "e", "ä", "o"];
+
+/* Labiovelar vowel set is [e, i, a, ē, ""] — same phonetic mapping. */
+const DE_LV_VOW = { e: "ä", i: "i", a: "a", "ē": "e", "": "ä" };
+
+function phonetic(l) {
+  if (l.extended) return DE_CONS[l.family] + DE_LV_VOW[l.name.slice(l.family.length)];
+  /* The አ and ዐ rows carry vowels themselves: their 1st order is "a". */
+  if ((l.family === "ʾ" || l.family === "ʿ") && l.order === 1)
+    return DE_CONS[l.family] + "a";
+  return (DE_CONS[l.family] ?? l.family) + DE_VOW[l.order - 1];
+}
+
 const EXAMPLE_WORDS = [
   { word: "ሰላም", roman: "selam", gloss: "peace / hello" },
   { word: "አማርኛ", roman: "amarəñña", gloss: "Amharic" },
