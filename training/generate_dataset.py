@@ -209,8 +209,9 @@ def main() -> None:
     if args.handwriting_dir:
         out_r = out.resolve()
         hw_r = Path(args.handwriting_dir).resolve()
-        if out_r == hw_r or out_r in hw_r.parents:
-            raise SystemExit("--out must not overlap --handwriting-dir")
+        splits = (out_r / "train", out_r / "val")
+        if hw_r == out_r or any(hw_r == s or s in hw_r.parents for s in splits):
+            raise SystemExit("--out train/val splits must not overlap --handwriting-dir")
 
     out.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=out, prefix=".tmp_") as tmp:
