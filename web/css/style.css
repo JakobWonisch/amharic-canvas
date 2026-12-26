@@ -99,9 +99,11 @@ h2 {
 
 .practice {
   display: grid;
-  grid-template-columns: 220px minmax(280px, 380px) 1fr;
+  grid-template-columns: 1fr;
   gap: 1rem;
   align-items: start;
+  max-width: 480px;
+  margin: 0 auto;
 }
 
 .practice[hidden] {
@@ -151,11 +153,6 @@ h2 {
   }
 }
 
-@media (max-width: 900px) {
-  .practice {
-    grid-template-columns: 1fr;
-  }
-}
 
 .card {
   background: var(--card);
