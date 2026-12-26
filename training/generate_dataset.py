@@ -23,6 +23,7 @@ from __future__ import annotations
 import argparse
 import csv
 import random
+import shutil
 from pathlib import Path
 
 import numpy as np
@@ -202,6 +203,9 @@ def main() -> None:
 
     rng = random.Random(args.seed)
     np.random.seed(args.seed)
+
+    for split in ("train", "val"):
+        shutil.rmtree(Path(args.out) / split, ignore_errors=True)
 
     n = generate_font_data(args, rng)
     n += merge_handwriting(args)
