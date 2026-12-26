@@ -30,24 +30,89 @@ function setStatus(text, ok) {
   el.className = "badge " + (ok === undefined ? "" : ok ? "ok" : "warn");
 }
 
+/* Loading-screen helpers — only active on pages that have #loading
+   (the practice page); everywhere else they are no-ops. */
+function loadingStep(text, frac) {
+  const t = $("loading-text");
+  const b = $("loading-bar");
+  if (!t || !b) return;
+  t.textContent = text;
+  b.classList.toggle("pulse", frac === undefined);
+  b.style.width = frac === undefined ? "35%" : (frac * 100).toFixed(0) + "%";
+}
+
+function endLoading() {
+  const l = $("loading");
+  const p = $("practice");
+  if (l) l.hidden = true;
+  if (p) p.hidden = false;
+}
+
+/* fetch with byte-level progress; falls back to a plain buffered
+   download when the response body can't be streamed. */
+async function fetchWithProgress(url, onProgress) {
+  const resp = await fetch(url);
+  if (!resp.ok) throw new Error(url + " missing");
+  const total = +resp.headers.get("content-length") || 0;
+  if (!resp.body) return new Uint8Array(await resp.arrayBuffer());
+  const reader = resp.body.getReader();
+  const chunks = [];
+  let done = 0;
+  for (; ;) {
+    const r = await reader.read();
+    if (r.done) break;
+    chunks.push(r.value);
+    done += r.value.length;
+    onProgress(done, total);
+  }
+  const buf = new Uint8Array(done);
+  let off = 0;
+  for (const c of chunks) {
+    buf.set(c, off);
+    off += c.length;
+  }
+  return buf;
+}
+
 async function initModel() {
-  setStatus("loading model…");
+  const info = $("model-info"); // settings-card footer on the practice page
+  setStatus("model loading");
   try {
+    loadingStep("loading labels…");
     const r = await fetch("model/labels.json");
     if (!r.ok) throw new Error("labels.json missing");
     const meta = await r.json();
     App.labels = meta.labels.map((l, i) => ({ index: i, ...l }));
     App.inputSize = meta.image_size || 64;
 
-    App.session = await ort.InferenceSession.create("model/amharic.onnx", {
+    const model = await fetchWithProgress("model/amharic.onnx", (done, total) => {
+      const mb = (n) => (n / 1e6).toFixed(1);
+      loadingStep(
+        total ? `downloading model… ${mb(done)}/${mb(total)} MB`
+          : `downloading model… ${mb(done)} MB`,
+        total ? done / total : undefined
+      );
+    });
+
+    loadingStep("starting model…");
+    App.session = await ort.InferenceSession.create(model, {
       executionProviders: ["wasm"],
     });
     App.inputName = App.session.inputNames[0];
     App.outputName = App.session.outputNames[0];
-    setStatus(`model ready · ${App.labels.length} chars · ${App.inputSize}px`);
+    setStatus("model ready");
+    if (info)
+      info.textContent =
+        `model ready · ${App.labels.length} chars · ${App.inputSize}px · ` +
+        "in-browser inference (wasm)";
     $("check-btn").disabled = false;
   } catch (e) {
-    setStatus("no model — draw freely; run the training pipeline to enable checks", false);
+    setStatus("no model", false);
+    if (info)
+      info.textContent =
+        "no model — draw freely; run the training pipeline to enable checks";
+  } finally {
+    endLoading();
   }
 }
 
@@ -60,14 +125,14 @@ function clearCanvas() {
 
 function clearResults() {
   $("preds").innerHTML = "";
-  App.pctx.clearRect(0, 0, App.preview.width, App.preview.height);
+  App.pctx?.clearRect(0, 0, App.preview.width, App.preview.height);
 }
 
 function initCanvas(onStrokeEnd) {
   App.canvas = $("draw");
   App.ctx = App.canvas.getContext("2d", { willReadFrequently: true });
-  App.preview = $("input-preview");
-  App.pctx = App.preview.getContext("2d");
+  App.preview = $("input-preview"); // absent on the practice page
+  App.pctx = App.preview ? App.preview.getContext("2d") : null;
   const canvas = App.canvas;
   const ctx = App.ctx;
 
@@ -170,21 +235,28 @@ function softmax(logits) {
 function renderPreds(topIdx, probs) {
   const box = $("preds");
   box.innerHTML = "";
-  for (const i of topIdx) {
+  const idx = [...topIdx];
+  const ti = App.target
+    ? App.labels.findIndex((l) => l.char === App.target.char)
+    : -1;
+  if (ti >= 0 && !idx.includes(ti)) idx.push(ti); // target always shown, even outside top-5
+  for (const i of idx) {
     const l = App.labels[i];
+    const pct = probs[i] * 100;
     const row = document.createElement("div");
     row.className = "pred" + (l.char === App.target?.char ? " hit" : "");
     row.innerHTML =
       `<span class="pchar">${l.char}</span>` +
       `<span class="pname">${l.name}</span>` +
-      `<span class="pbar"><span style="width:${(probs[i] * 100).toFixed(1)}%"></span></span>` +
-      `<span class="pprob">${(probs[i] * 100).toFixed(1)}%</span>`;
+      `<span class="pbar"><span style="width:${Math.max(pct, 0.4)}%"></span></span>` +
+      `<span class="pprob">${pct < 0.1 ? "<0.1" : pct.toFixed(1)}%</span>`;
     box.appendChild(row);
   }
 }
 
 function renderPreview(off) {
   const pctx = App.pctx;
+  if (!pctx) return;
   pctx.imageSmoothingEnabled = false;
   pctx.clearRect(0, 0, App.preview.width, App.preview.height);
   pctx.drawImage(off, 0, 0, App.preview.width, App.preview.height);
@@ -201,15 +273,17 @@ async function predict() {
   const top = [...probs.keys()].sort((a, b) => probs[b] - probs[a]).slice(0, 5);
   renderPreds(top, probs);
   renderPreview(pp.canvas);
-  return top[0];
+  return top;
 }
 
 async function check() {
-  if (!App.session) return false;
+  if (!App.session) return null;
   const top = await predict();
-  if (top === null) return false;
+  if (!top) return null;
   App.total += 1;
-  if (App.labels[top].char === App.target?.char) {
+  const correct = App.labels[top[0]].char === App.target?.char;
+  const almost = !correct && App.labels[top[1]]?.char === App.target?.char;
+  if (correct) {
     App.score += 1;
     App.streak += 1;
     flash(true);
@@ -219,7 +293,7 @@ async function check() {
     flash(false);
   }
   updateScore();
-  return true;
+  return { correct, almost };
 }
 
 function updateScore() {

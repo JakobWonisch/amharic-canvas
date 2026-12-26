@@ -17,50 +17,68 @@
 <body>
   <header>
     <h1>ፊደል <span>Practice</span></h1>
-    <span id="model-status" class="badge">loading…</span>
+    <div class="header-side">
+      <span id="model-status" class="badge">model loading</span>
+      <button id="settings-btn" aria-label="Settings" title="Settings">⚙</button>
+    </div>
   </header>
 
   <main>
-    <section class="practice">
+    <div id="loading" class="card">
+      <div id="loading-text">model loading…</div>
+      <div class="load-bar"><span id="loading-bar"></span></div>
+    </div>
+
+    <section class="practice" id="practice" hidden>
       <div class="card prompt-card">
         <div id="target-phon">?</div>
-        <div id="target-form"></div>
-        <div id="target-glyph" class="eth peek concealed">?</div>
-        <button id="peek-btn">Peek</button>
+        <div id="target-hint" hidden></div>
+        <div class="row">
+          <button id="peek-btn">Peek</button>
+          <button id="skip-btn">Skip</button>
+        </div>
         <div class="score">
           score <b id="score">0</b>/<span id="total">0</span>
           · streak <b id="streak">0</b>
         </div>
-        <div class="row">
-          <button id="settings-btn">Settings</button>
-          <button id="skip-btn">Skip</button>
-        </div>
       </div>
 
       <div class="card canvas-card">
-        <canvas id="draw" width="320" height="320"></canvas>
-        <div class="row">
-          <button id="clear-btn">Clear</button>
-          <button id="check-btn" disabled>Check</button>
-          <button id="next-btn" disabled>Next</button>
+        <div class="draw-area">
+          <canvas id="draw" width="320" height="320"></canvas>
+          <div class="row">
+            <div id="feedback" hidden></div>
+            <button id="clear-btn">Clear</button>
+            <button id="check-btn" disabled>Check</button>
+          </div>
         </div>
       </div>
 
-      <div class="card result-card">
+      <div class="card result-card" id="result-card" hidden>
         <h3>Prediction</h3>
         <div id="preds"></div>
-        <div id="model-sees" hidden>
-          <h3>Model sees</h3>
-          <canvas id="input-preview" width="128" height="128"></canvas>
-        </div>
       </div>
     </section>
   </main>
+
+  <div id="peek-overlay" hidden>
+    <div class="card peek-card">
+      <div id="peek-glyph" class="eth"></div>
+      <div id="peek-phon"></div>
+      <div id="peek-form"></div>
+      <button id="peek-close">Close</button>
+    </div>
+  </div>
 
   <div id="settings-overlay" hidden>
     <div class="card settings-card">
       <h3>Letters you know</h3>
       <p class="hint">Only switched-on letters show up in practice.</p>
+      <div class="sort-row">
+        <span>Sort by</span>
+        <button id="sort-fidel" type="button">Fidel</button>
+        <button id="sort-german" type="button">German</button>
+      </div>
       <label class="fam-row fam-all">
         <span class="fam-char eth">ሁሉ</span>
         <span class="fam-name">all</span>
@@ -69,13 +87,9 @@
       </label>
       <div id="family-list"></div>
       <button id="settings-close">Done</button>
+      <p id="model-info" class="hint"></p>
     </div>
   </div>
-
-  <footer>
-    <p>In-browser handwriting recognition · model: <code>web/model/amharic.onnx</code>
-      (train with <code>training/</code> pipeline)</p>
-  </footer>
 </body>
 
 </html>

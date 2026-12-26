@@ -1,8 +1,7 @@
-/* Practice page — prompts with German phonetic spelling + form number;
-   the fidel itself stays hidden behind Peek. Predictions only on Check,
-   advancing requires the Next button. The Settings overlay picks which
-   letter families (all 7 forms at once) are practiced; persisted in
-   localStorage. */
+/* Practice page — prompts with German phonetic spelling; the fidel itself
+   stays hidden behind the Peek popup. Predictions only on Check, which then
+   turns into Next to advance. The Settings overlay picks which letter
+   families (all 7 forms at once) are practiced; persisted in localStorage. */
 
 "use strict";
 
@@ -37,10 +36,26 @@ function phonetic(l) {
 /* ---------- letter selection ---------- */
 
 const STORE_KEY = "fidel.known-families";
-const FAMILIES = [
-  ...FIDEL_FAMILIES.map(([, c]) => c),
-  ...FIDEL_LABIOVELARS.map(([, c]) => c),
-];
+const SORT_KEY = "fidel.family-sort";
+
+/* Standard haleḥame order: each labiovelar series sits in its own row
+   right after its parent consonant family (ቈ after ቀ, ኰ after ከ, ...).
+   The labiovelar row always starts 8 codepoints after its parent row. */
+const LV_PARENT = new Map(FIDEL_LABIOVELARS.map(([cps, c]) => [cps[0] - 8, c]));
+const FAMILIES = FIDEL_FAMILIES.flatMap(([base, c]) =>
+  LV_PARENT.has(base) ? [c, LV_PARENT.get(base)] : [c]);
+
+/* German spelling label per family. The አ/ዐ vowel-carrier rows have no
+   consonant to spell, so they go by their first form: "a". */
+const deLabel = (fam) => DE_CONS[fam] || "a";
+
+let sortMode = localStorage.getItem(SORT_KEY) === "german" ? "german" : "fidel";
+
+function sortedFamilies() {
+  return sortMode === "fidel"
+    ? FAMILIES
+    : [...FAMILIES].sort((a, b) => deLabel(a).localeCompare(deLabel(b), "de"));
+}
 
 let known = loadKnown();
 
@@ -80,37 +95,71 @@ function buildSettings() {
     syncPool();
   });
 
-  for (const fam of FAMILIES) {
-    const rep = FIDEL.labels.find((l) => l.family === fam && !l.rare)
-      ?? FIDEL.labels.find((l) => l.family === fam);
-    const row = document.createElement("label");
-    row.className = "fam-row";
-    row.innerHTML =
-      `<span class="fam-char eth">${rep.char}</span>` +
-      `<span class="fam-name">${fam}</span>` +
-      `<span class="fam-phon">„${phonetic(rep)}…“</span>` +
-      `<span class="switch"><input type="checkbox"${known.has(fam) ? " checked" : ""}>` +
-      `<span class="slider"></span></span>`;
-    row.querySelector("input").addEventListener("change", (e) => {
-      e.target.checked ? known.add(fam) : known.delete(fam);
-      syncPool();
-    });
-    box.appendChild(row);
-  }
+  const render = () => {
+    box.innerHTML = "";
+    for (const fam of sortedFamilies()) {
+      const rep = FIDEL.labels.find((l) => l.family === fam && !l.rare)
+        ?? FIDEL.labels.find((l) => l.family === fam);
+      const row = document.createElement("label");
+      row.className = "fam-row";
+      row.innerHTML =
+        `<span class="fam-char eth">${rep.char}</span>` +
+        `<span class="fam-name">${deLabel(fam)}</span>` +
+        `<span class="fam-phon">„${phonetic(rep)}…“</span>` +
+        `<span class="switch"><input type="checkbox"${known.has(fam) ? " checked" : ""}>` +
+        `<span class="slider"></span></span>`;
+      row.querySelector("input").addEventListener("change", (e) => {
+        e.target.checked ? known.add(fam) : known.delete(fam);
+        syncPool();
+      });
+      box.appendChild(row);
+    }
+  };
+
+  const setSort = (mode) => {
+    sortMode = mode;
+    localStorage.setItem(SORT_KEY, mode);
+    $("sort-fidel").classList.toggle("active", mode === "fidel");
+    $("sort-german").classList.toggle("active", mode === "german");
+    render();
+  };
+  $("sort-fidel").addEventListener("click", () => setSort("fidel"));
+  $("sort-german").addEventListener("click", () => setSort("german"));
+
+  setSort(sortMode);
   refreshMaster();
 }
 
 /* ---------- practice ---------- */
 
-function setPeek(on) {
-  const g = $("target-glyph");
-  g.textContent = on && App.target ? App.target.char : "?";
-  g.classList.toggle("concealed", !on);
-  $("peek-btn").textContent = on ? "Hide" : "Peek";
+let checked = false; // check-btn acts as "Next" after a successful check
+
+function setCheckBtn(next) {
+  checked = next;
+  const b = $("check-btn");
+  b.textContent = next ? "Next" : "Check";
+  b.classList.toggle("next", next);
+  $("clear-btn").textContent = next ? "Retry" : "Clear";
+  document.querySelector(".canvas-card").classList.toggle("checked", next);
 }
 
-function peekOn() {
-  return !$("target-glyph").classList.contains("concealed");
+function showPeek(on) {
+  $("peek-overlay").hidden = !on;
+  if (on && App.target) {
+    $("peek-glyph").textContent = App.target.char;
+    $("peek-phon").textContent = "„" + phonetic(App.target) + "“";
+    $("peek-form").textContent = App.target.extended
+      ? "labiovelar" : ORDINALS[App.target.order - 1] + " form";
+  }
+}
+
+function resetRound() {
+  setCheckBtn(false);
+  showPeek(false);
+  clearCanvas();
+  clearResults();
+  $("result-card").hidden = true;
+  $("feedback").hidden = true;
 }
 
 function newTarget() {
@@ -118,12 +167,10 @@ function newTarget() {
   if (!p.length) {
     App.target = null;
     $("target-phon").textContent = "—";
-    $("target-form").textContent = "no letters selected";
-    setPeek(false);
-    clearCanvas();
-    clearResults();
-    $("model-sees").hidden = true;
-    $("next-btn").disabled = true;
+    $("target-hint").textContent = "no letters selected — pick some in ⚙ Settings";
+    $("target-hint").hidden = false;
+    $("peek-btn").disabled = true;
+    resetRound();
     return;
   }
   let next = p[Math.floor(Math.random() * p.length)];
@@ -135,35 +182,41 @@ function newTarget() {
 function setTarget(l) {
   App.target = l;
   $("target-phon").textContent = "„" + phonetic(l) + "“";
-  $("target-form").textContent = l.extended ? "labiovelar" : ORDINALS[l.order - 1] + " form";
-  setPeek(false);
-  clearCanvas();
-  clearResults();
-  $("model-sees").hidden = true;
-  $("next-btn").disabled = true;
+  $("target-hint").hidden = true;
+  $("peek-btn").disabled = false;
+  resetRound();
 }
 
 /* ---------- boot ---------- */
 
 initCanvas(null); // no auto-predict — Check only
 
-$("clear-btn").addEventListener("click", () => {
-  clearCanvas();
-  clearResults();
-});
+$("clear-btn").addEventListener("click", resetRound);
 $("check-btn").addEventListener("click", async () => {
-  if (await check()) {
-    $("model-sees").hidden = false;
-    $("next-btn").disabled = false;
+  if (checked) {
+    newTarget();
+    return;
+  }
+  const res = await check();
+  if (res) {
+    $("result-card").hidden = false;
+    setCheckBtn(true);
+    const f = $("feedback");
+    f.hidden = false;
+    f.textContent = res.correct ? "Good job!" : res.almost ? "Almost!" : "Not quite...";
+    f.className = res.correct ? "good" : res.almost ? "almost" : "bad";
   }
 });
-$("next-btn").addEventListener("click", newTarget);
 $("skip-btn").addEventListener("click", () => {
   App.streak = 0;
   updateScore();
   newTarget();
 });
-$("peek-btn").addEventListener("click", () => setPeek(!peekOn()));
+$("peek-btn").addEventListener("click", () => showPeek(true));
+$("peek-close").addEventListener("click", () => showPeek(false));
+$("peek-overlay").addEventListener("click", (e) => {
+  if (e.target.id === "peek-overlay") showPeek(false);
+});
 $("settings-btn").addEventListener("click", () => {
   $("settings-overlay").hidden = false;
 });

@@ -44,6 +44,18 @@ header h1 span {
   font-weight: 400;
 }
 
+.header-side {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+#settings-btn {
+  padding: 0.4rem 0.55rem;
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
 .badge {
   font-size: 0.78rem;
   padding: 0.3rem 0.7rem;
@@ -92,6 +104,53 @@ h2 {
   align-items: start;
 }
 
+.practice[hidden] {
+  display: none;
+}
+
+/* loading screen */
+
+#loading {
+  max-width: 340px;
+  margin: 4rem auto;
+  text-align: center;
+  color: var(--dim);
+}
+
+#loading[hidden] {
+  display: none;
+}
+
+.load-bar {
+  height: 6px;
+  background: var(--edge);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-top: 0.8rem;
+}
+
+.load-bar span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  transition: width 0.15s;
+}
+
+.load-bar span.pulse {
+  animation: load-slide 1.1s ease-in-out infinite alternate;
+}
+
+@keyframes load-slide {
+  from {
+    margin-left: 0;
+  }
+
+  to {
+    margin-left: 65%;
+  }
+}
+
 @media (max-width: 900px) {
   .practice {
     grid-template-columns: 1fr;
@@ -117,34 +176,13 @@ h2 {
 #target-phon {
   font-size: 2.8rem;
   line-height: 1.25;
-}
-
-#target-form {
-  color: var(--accent);
-  font-size: 1.05rem;
   margin-bottom: 0.7rem;
 }
 
-#target-glyph.peek {
-  font-size: 3.2rem;
-  line-height: 1.2;
-  min-height: 5rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 2px dashed var(--edge);
-  border-radius: 10px;
-  margin-bottom: 0.7rem;
-}
-
-#target-glyph.peek.concealed {
-  font-size: 1.8rem;
+#target-hint {
   color: var(--dim);
-}
-
-#peek-btn {
-  width: 100%;
-  margin-bottom: 0.8rem;
+  font-size: 0.85rem;
+  margin-bottom: 0.7rem;
 }
 
 #target-name {
@@ -156,7 +194,7 @@ h2 {
 .score {
   color: var(--dim);
   font-size: 0.85rem;
-  margin-bottom: 0.8rem;
+  margin-top: 0.8rem;
 }
 
 .set {
@@ -211,24 +249,54 @@ button:disabled {
   font-weight: 700;
 }
 
+#check-btn.next {
+  background: var(--good);
+}
+
 #check-btn:disabled {
   background: var(--edge);
   color: var(--dim);
 }
 
-#next-btn {
-  background: var(--good);
-  color: #1a1a1a;
-  font-weight: 700;
-}
-
-#next-btn:disabled {
-  background: var(--edge);
-  color: var(--dim);
-}
-
-#model-sees[hidden] {
+#result-card[hidden] {
   display: none;
+}
+
+/* peek popup */
+
+#peek-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 10;
+}
+
+#peek-overlay[hidden] {
+  display: none;
+}
+
+.peek-card {
+  text-align: center;
+  padding: 1.4rem 2rem;
+}
+
+#peek-glyph {
+  font-size: 5rem;
+  line-height: 1.3;
+}
+
+#peek-phon {
+  font-size: 1.3rem;
+}
+
+#peek-form {
+  color: var(--accent);
+  font-size: 1rem;
+  margin-bottom: 0.9rem;
 }
 
 /* settings overlay */
@@ -264,10 +332,41 @@ button:disabled {
   margin: 0 0 0.6rem;
 }
 
+.sort-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.6rem;
+}
+
+.sort-row span {
+  flex: 1;
+  color: var(--dim);
+  font-size: 0.85rem;
+}
+
+.sort-row button {
+  padding: 0.3rem 0.7rem;
+  font-size: 0.82rem;
+  border: 1px solid var(--edge);
+  background: var(--bg);
+  color: var(--dim);
+}
+
+.sort-row button.active {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
 #family-list {
   overflow-y: auto;
   margin-bottom: 0.8rem;
   border-top: 1px solid var(--edge);
+}
+
+#model-info {
+  margin: 0.6rem 0 0;
+  text-align: center;
 }
 
 .fam-row {
@@ -287,7 +386,7 @@ button:disabled {
 
 .fam-name {
   color: var(--dim);
-  width: 2.4rem;
+  width: 3rem;
 }
 
 .fam-phon {
@@ -371,6 +470,68 @@ button:disabled {
   touch-action: none;
   cursor: crosshair;
   margin-bottom: 0.7rem;
+  transition: width 0.2s;
+}
+
+/* after Check: canvas shrinks, Retry/Next stack to its right */
+
+.canvas-card.checked .draw-area {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.canvas-card.checked #draw {
+  width: min(45%, 150px);
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+
+.canvas-card.checked .row {
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.canvas-card.checked .row button {
+  flex: none;
+}
+
+#feedback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  padding: 0.6rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+#feedback[hidden] {
+  display: none;
+}
+
+.canvas-card.checked #feedback {
+  flex: 1;
+}
+
+#feedback.good {
+  border-color: var(--good);
+  background: rgba(76, 175, 125, 0.25);
+  color: var(--good);
+}
+
+#feedback.almost {
+  border-color: var(--accent);
+  background: rgba(232, 178, 58, 0.25);
+  color: var(--accent);
+}
+
+#feedback.bad {
+  border-color: var(--bad);
+  background: rgba(224, 96, 96, 0.25);
+  color: var(--bad);
 }
 
 #draw.good {

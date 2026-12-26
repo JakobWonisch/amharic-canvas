@@ -1,21 +1,24 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
   <base href="../">
   <title>Fidel Eval — Amharic Handwriting</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;700&family=Abyssinica+SIL&display=swap">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;700&family=Abyssinica+SIL&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <script defer src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort.min.js"></script>
   <script defer src="js/fidel.js"></script>
   <script defer src="js/common.js"></script>
   <script defer src="js/eval.js"></script>
 </head>
+
 <body>
   <header>
     <h1>ፊደል <span>Eval</span></h1>
-    <span id="model-status" class="badge">loading…</span>
+    <span id="model-status" class="badge">model loading</span>
   </header>
 
   <main>
@@ -67,7 +70,8 @@
 
   <footer>
     <p>In-browser handwriting recognition · model: <code>web/model/amharic.onnx</code>
-       (train with <code>training/</code> pipeline)</p>
+      (train with <code>training/</code> pipeline)</p>
   </footer>
 </body>
+
 </html>
