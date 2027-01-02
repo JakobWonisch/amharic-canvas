@@ -1,5 +1,6 @@
 :root {
   --bg: #14161a;
+  --bg-rgb: 20, 22, 26;
   --card: #1d2026;
   --edge: #2c313a;
   --fg: #e8e6e1;
@@ -693,4 +694,37 @@ footer {
 
 footer code {
   color: var(--fg);
+}
+
+.site-credit {
+  position: fixed;
+  z-index: 6;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  padding: 1.15rem 1rem calc(0.35rem + env(safe-area-inset-bottom));
+  text-align: center;
+  font-size: 0.72rem;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  color: var(--dim);
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(var(--bg-rgb), 0.98) 42%, rgba(var(--bg-rgb), 0));
+}
+
+.site-credit a,
+.site-credit a:visited {
+  color: var(--dim);
+  text-decoration: none;
+  pointer-events: auto;
+}
+
+.site-credit a:hover,
+.site-credit a:focus-visible {
+  color: var(--fg);
+}
+
+.site-credit span {
+  color: var(--bad);
 }
